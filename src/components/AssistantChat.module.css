@@ -144,9 +144,124 @@
   color: var(--bg-paper);
 }
 
-.messageText {
-  white-space: pre-wrap;
+.markdown {
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.markdown > * + * {
+  margin-top: 0.8em;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown :global(h1),
+.markdown :global(h2),
+.markdown :global(h3),
+.markdown :global(h4) {
+  margin-block: 1.15em 0.45em;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.markdown :global(h1) {
+  font-size: 1.35rem;
+}
+
+.markdown :global(h2) {
+  font-size: 1.2rem;
+}
+
+.markdown :global(h3),
+.markdown :global(h4) {
+  font-size: 1.05rem;
+}
+
+.markdown :global(ul),
+.markdown :global(ol) {
+  display: grid;
+  gap: 0.35em;
+  padding-left: 1.35em;
+}
+
+.markdown :global(ul) {
+  list-style: disc;
+}
+
+.markdown :global(ol) {
+  list-style: decimal;
+}
+
+.markdown :global(li) {
+  padding-left: 0.15em;
+}
+
+.markdown :global(li > p) {
+  margin-block: 0.2em;
+}
+
+.markdown :global(code) {
+  padding: 0.08em 0.3em;
+  border: 1px solid var(--rule);
+  background: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.markdown :global(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.8rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-paper);
+}
+
+.markdown :global(pre code) {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.82em;
+  line-height: 1.55;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.markdown :global(blockquote) {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-secondary);
+}
+
+.markdown :global(a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown :global(table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdown :global(th),
+.markdown :global(td) {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown :global(th) {
+  background: var(--bg-paper);
+  font-weight: 600;
 }
 
 .sources {
@@ -167,10 +282,33 @@
   display: grid;
   gap: 0.65rem;
   margin-top: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: disc;
 }
 
 .sources li {
   overflow-wrap: anywhere;
+}
+
+.sourceDetails > summary {
+  cursor: pointer;
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+.sourceDetails > summary:hover {
+  color: var(--accent);
+}
+
+.sourceExcerpts {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
 }
 
 .sourceLabel {

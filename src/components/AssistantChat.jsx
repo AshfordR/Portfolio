@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import styles from './AssistantChat.module.css';
 
 const API_BASE_URL = (
@@ -12,6 +14,28 @@ const WELCOME_MESSAGE = {
   content:
     "Hi, I'm Ashford's AI assistant. Ask me about his professional experience, skills, projects, education, or awards.",
 };
+
+function groupSources(sources) {
+  const grouped = new Map();
+
+  for (const source of sources) {
+    if (!source || typeof source.document !== 'string' || !source.document.trim()) continue;
+    const page = Number.isInteger(source.page) && source.page > 0 ? source.page : null;
+    const key = `${source.document.trim()}\u0000${page ?? ''}`;
+    const group = grouped.get(key) ?? {
+      document: source.document.trim(),
+      page,
+      excerpts: [],
+    };
+    if (typeof source.excerpt === 'string' && source.excerpt.trim()) {
+      const excerpt = source.excerpt.trim();
+      if (!group.excerpts.includes(excerpt)) group.excerpts.push(excerpt);
+    }
+    grouped.set(key, group);
+  }
+
+  return [...grouped.values()];
+}
 
 export default function AssistantChat() {
   const [isOpen, setIsOpen] = useState(false);
@@ -110,8 +134,7 @@ export default function AssistantChat() {
       }
       if (
         typeof payload?.answer !== 'string' ||
-        typeof payload.conversation_id !== 'string' ||
-        !Array.isArray(payload.sources)
+        typeof payload.conversation_id !== 'string'
       ) {
         throw new Error('The assistant returned an unexpected response. Please try again.');
       }
@@ -121,7 +144,7 @@ export default function AssistantChat() {
         id: createMessageId(),
         role: 'assistant',
         content: payload.answer,
-        sources: payload.sources,
+        sources: Array.isArray(payload.sources) ? payload.sources : [],
       };
       setMessages((current) => [...current, assistantMessage]);
     } catch (error) {
@@ -186,34 +209,49 @@ export default function AssistantChat() {
           </div>
 
           <div className={styles.messages} role="log" aria-label="Conversation" aria-live="polite">
-            {messages.map((message) => (
-              <article
-                key={message.id}
-                className={`${styles.message} ${
-                  message.role === 'user' ? styles.userMessage : styles.assistantMessage
-                }`}
-              >
-                <p className={styles.messageText}>{message.content}</p>
-                {message.sources?.length > 0 && (
-                  <details className={styles.sources}>
-                    <summary>
-                      {message.sources.length === 1 ? 'Source' : `${message.sources.length} sources`}
-                    </summary>
-                    <ul>
-                      {message.sources.map((source, index) => (
-                        <li key={`${source.source_id}-${index}`}>
-                          <span className={styles.sourceLabel}>
-                            {source.document}
-                            {source.page ? ` · page ${source.page}` : ''}
-                          </span>
-                          <p>{source.excerpt}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </article>
-            ))}
+            {messages.map((message) => {
+              const sources =
+                message.role === 'assistant' ? groupSources(message.sources ?? []) : [];
+              return (
+                <article
+                  key={message.id}
+                  className={`${styles.message} ${
+                    message.role === 'user' ? styles.userMessage : styles.assistantMessage
+                  }`}
+                >
+                  <div className={styles.markdown}>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
+                  </div>
+                  {sources.length > 0 && (
+                    <details className={styles.sources}>
+                      <summary>Sources ({sources.length})</summary>
+                      <ul>
+                        {sources.map((source) => (
+                          <li key={`${source.document}-${source.page ?? 'document'}`}>
+                            {source.excerpts.length > 0 ? (
+                              <details className={styles.sourceDetails}>
+                                <summary>
+                                  {source.document}
+                                  {source.page ? ` — Page ${source.page}` : ''}
+                                </summary>
+                                <div className={styles.sourceExcerpts}>
+                                  {source.excerpts.map((excerpt) => <p key={excerpt}>{excerpt}</p>)}
+                                </div>
+                              </details>
+                            ) : (
+                              <span className={styles.sourceLabel}>
+                                {source.document}
+                                {source.page ? ` — Page ${source.page}` : ''}
+                              </span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </article>
+              );
+            })}
             {isSending && (
               <p className={styles.typing} role="status">
                 Ashford AI is thinking…

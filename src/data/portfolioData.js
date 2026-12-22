@@ -299,6 +299,10 @@ export const EDUCATION = {
   institution: 'Padre Conceicao College of Engineering, Verna',
   cgpa: '9.09',
   scale: '10',
+  hobbies: [
+    { name: 'Football' },
+    { name: 'Volleyball', note: 'Represented my college at inter-college level' },
+  ],
 };
 
 export const AWARDS = {

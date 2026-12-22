@@ -349,7 +349,7 @@ export const AWARDS = {
     {
       index: '06',
       title: 'On The Spot Award',
-      organization: 'Tata Consultancy Services (TCS)',
+      organization: 'Tata Consultancy Services',
       date: 'Jul 2025',
       description:
         'Recognized for outstanding contributions, dedication, commitment, and positive impact on the organization.',

@@ -136,6 +136,7 @@ export const PROJECT_FILTERS = [
   { id: 'enterprise', label: 'Enterprise AI' },
   { id: 'data', label: 'Backend & Data' },
   { id: 'ml', label: 'Applied ML' },
+  { id: 'frontend', label: 'Frontend & UI' },
 ];
 
 export const PROJECTS = [
@@ -211,6 +212,31 @@ export const PROJECTS = [
       { label: 'Packaging', value: 'Docker containers' },
       { label: 'Hosting', value: 'Hostinger VPS' },
       { label: 'Input Mode', value: 'Real-time video classification' },
+    ],
+  },
+  {
+    id: 'yoga-pose-detection-ui',
+    code: 'CS—04',
+    category: 'frontend',
+    categoryLabel: 'Frontend · UI Prototype',
+    title: 'Yoga Pose Detection and Correction UI',
+    context: 'College team project · 1st place, intra-class competition',
+    layout: 'split-right-spec',
+    problem:
+      'The project explores a web interface for a yoga fitness experience, with separate entry points for pose detection and pose correction.',
+    approach:
+      'Created a responsive Next.js interface using React, TypeScript, and Tailwind CSS. The public repository shows the UI and navigation entry points; pose-estimation and correction logic are not present in the accessible source, so this entry describes the frontend prototype only.',
+    contribution:
+      'Developed as a college team project that received 1st place in an intra-class competition.',
+    stack: ['Next.js 15', 'React', 'TypeScript', 'Tailwind CSS'],
+    repositoryUrl:
+      'https://github.com/AshfordR/Yoga_Pose_Detection_And_Correction_UI_Using_NextJs',
+    demoUrl: 'https://yoga-pose-detection-and-correction-ui-using-next-js.vercel.app/',
+    deploymentSpecs: [
+      { label: 'Framework', value: 'Next.js 15' },
+      { label: 'UI', value: 'React · TypeScript' },
+      { label: 'Styling', value: 'Tailwind CSS · CSS Modules' },
+      { label: 'Recognition', value: '1st place · intra-class competition' },
     ],
   },
 ];

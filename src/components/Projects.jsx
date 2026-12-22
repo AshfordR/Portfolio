@@ -4,21 +4,36 @@ import { useReveal } from '../hooks/useReveal';
 import SectionHeader from './SectionHeader';
 import styles from './Projects.module.css';
 
-function ProjectLinkNote({ project }) {
-  if (!project.repositoryUrl) {
+function ProjectLinks({ project }) {
+  if (!project.repositoryUrl && !project.demoUrl) {
     return <span className={styles.linkNote}>{project.linkNote}</span>;
   }
 
   return (
-    <a
-      className={`${styles.linkNote} editorial-link`}
-      href={project.repositoryUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${project.linkNote} for ${project.title}`}
-    >
-      {project.linkNote} <span aria-hidden="true">↗</span>
-    </a>
+    <div className={styles.projectLinks}>
+      {project.repositoryUrl && (
+        <a
+          className="editorial-link"
+          href={project.repositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Source code for ${project.title}`}
+        >
+          Source code <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {project.demoUrl && (
+        <a
+          className="editorial-link"
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Live demo of ${project.title}`}
+        >
+          Live demo <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
   );
 }
 
@@ -79,7 +94,7 @@ function CaseStudyEnterprise({ project }) {
           <span className={styles.stackTitle}>Stack</span>
           <span className={styles.stackList}>{project.stack.join(' · ')}</span>
         </div>
-        <ProjectLinkNote project={project} />
+        <ProjectLinks project={project} />
       </div>
     </article>
   );
@@ -130,7 +145,7 @@ function CaseStudySplitLeft({ project }) {
             <span className={styles.stackTitle}>Stack</span>
             <span className={styles.stackList}>{project.stack.join(' · ')}</span>
           </div>
-          <ProjectLinkNote project={project} />
+          <ProjectLinks project={project} />
         </div>
       </div>
     </article>
@@ -171,7 +186,7 @@ function CaseStudySplitRight({ project }) {
             <span className={styles.stackTitle}>Stack</span>
             <span className={styles.stackList}>{project.stack.join(' · ')}</span>
           </div>
-          <ProjectLinkNote project={project} />
+          <ProjectLinks project={project} />
         </div>
       </div>
 

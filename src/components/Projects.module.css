@@ -374,6 +374,14 @@
   color: var(--ink-muted);
 }
 
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
 @media (max-width: 1080px) {
   .flowRail {
     grid-template-columns: 1fr;

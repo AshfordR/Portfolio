@@ -179,7 +179,8 @@ export const PROJECTS = [
     contribution:
       'Built the end-to-end Python ingestion pipeline, schema validation checks, structured error handling, and PostgreSQL import workflow for reliable repeatable migrations.',
     stack: ['Python', 'openpyxl', 'PostgreSQL', 'Schema Validation'],
-    linkNote: 'Source repository URL not yet linked — code overview available on request.',
+    repositoryUrl: 'https://github.com/AshfordR/Excel-to-PostgreSQL-Data-Migration',
+    linkNote: 'View source repository',
     pipeline: [
       { label: 'Input', value: 'Excel Workbooks (.xlsx)' },
       { label: 'Parser', value: 'openpyxl' },
@@ -202,7 +203,8 @@ export const PROJECTS = [
     contribution:
       'Developed the end-to-end pipeline connecting model inference, Flask backend integration, Flutter application wiring, Docker containerization, and VPS deployment.',
     stack: ['Machine Learning', 'Flask', 'Flutter', 'Docker', 'Hostinger VPS'],
-    linkNote: 'Internship project — no public repository URL listed.',
+    repositoryUrl: 'https://github.com/AshfordR/Dog-Emotion-Classification-Complete',
+    linkNote: 'View source repository',
     deploymentSpecs: [
       { label: 'Client Interface', value: 'Flutter mobile application' },
       { label: 'Inference Service', value: 'Flask API' },

@@ -4,6 +4,24 @@ import { useReveal } from '../hooks/useReveal';
 import SectionHeader from './SectionHeader';
 import styles from './Projects.module.css';
 
+function ProjectLinkNote({ project }) {
+  if (!project.repositoryUrl) {
+    return <span className={styles.linkNote}>{project.linkNote}</span>;
+  }
+
+  return (
+    <a
+      className={`${styles.linkNote} editorial-link`}
+      href={project.repositoryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.linkNote} for ${project.title}`}
+    >
+      {project.linkNote} <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
 function FlowDiagram({ steps, caption }) {
   return (
     <figure className={styles.flowWrapper} aria-label="Conceptual workflow architecture">
@@ -61,7 +79,7 @@ function CaseStudyEnterprise({ project }) {
           <span className={styles.stackTitle}>Stack</span>
           <span className={styles.stackList}>{project.stack.join(' · ')}</span>
         </div>
-        <span className={styles.linkNote}>{project.linkNote}</span>
+        <ProjectLinkNote project={project} />
       </div>
     </article>
   );
@@ -112,7 +130,7 @@ function CaseStudySplitLeft({ project }) {
             <span className={styles.stackTitle}>Stack</span>
             <span className={styles.stackList}>{project.stack.join(' · ')}</span>
           </div>
-          <span className={styles.linkNote}>{project.linkNote}</span>
+          <ProjectLinkNote project={project} />
         </div>
       </div>
     </article>
@@ -153,7 +171,7 @@ function CaseStudySplitRight({ project }) {
             <span className={styles.stackTitle}>Stack</span>
             <span className={styles.stackList}>{project.stack.join(' · ')}</span>
           </div>
-          <span className={styles.linkNote}>{project.linkNote}</span>
+          <ProjectLinkNote project={project} />
         </div>
       </div>
 

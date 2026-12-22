@@ -9,9 +9,10 @@ export const PROFILE = {
   email: 'ashfordrebelo369@gmail.com',
   phone: '+91 7038074943',
   phoneHref: 'tel:+917038074943',
-  github: 'https://github.com/ashfordR',
-  githubHandle: 'github.com/ashfordR',
-  linkedin: 'https://www.linkedin.com/',
+  github: 'https://github.com/AshfordR',
+  githubHandle: 'github.com/AshfordR',
+  linkedin: 'https://www.linkedin.com/in/ashford-rebelo-7393931bb',
+  photo: '/ashford_photo.png',
   specLedger: [
     {
       label: 'Current Role',

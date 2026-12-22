@@ -143,9 +143,26 @@
 .ledgerHeader {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 1rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
+}
+
+.profilePhoto {
+  display: block;
+  width: 5.5rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-xs);
+}
+
+.ledgerMeta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .ledger {

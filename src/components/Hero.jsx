@@ -73,8 +73,11 @@ export default function Hero() {
 
           <aside className={styles.ledgerCol} aria-label="Engineering summary">
             <div className={styles.ledgerHeader}>
-              <span className="mono-label">Profile Index</span>
-              <span className="mono-label">{PROFILE.experienceDuration}</span>
+              <img className={styles.profilePhoto} src={PROFILE.photo} alt={PROFILE.name} />
+              <div className={styles.ledgerMeta}>
+                <span className="mono-label">Profile Index</span>
+                <span className="mono-label">{PROFILE.experienceDuration}</span>
+              </div>
             </div>
             <dl className={styles.ledger}>
               {PROFILE.specLedger.map((row) => (

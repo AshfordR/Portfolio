@@ -117,6 +117,32 @@
   transform: scaleX(1);
 }
 
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.themeToggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.themeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
 .menuToggle {
   display: none;
   align-items: center;
@@ -230,5 +256,15 @@
 
   .menuToggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .themeToggle {
+    padding: 0.55rem;
+  }
+
+  .themeToggleLabel {
+    display: none;
   }
 }

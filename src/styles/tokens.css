@@ -1,5 +1,6 @@
 :root {
   /* Palette — Warm Archival Ivory, Ink & International Vermilion */
+  color-scheme: light;
   --bg-paper: #f5f2eb;
   --bg-stone: #ece8df;
   --bg-card: #faf8f3;
@@ -46,4 +47,23 @@
   --duration-fast: 180ms;
   --duration-base: 300ms;
   --duration-reveal: 560ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-paper: #171715;
+  --bg-stone: #20201d;
+  --bg-card: #252420;
+
+  --ink: #f5f2eb;
+  --ink-secondary: #d0ccc2;
+  --ink-muted: #aaa59a;
+
+  --rule: #403d36;
+  --rule-strong: #d9d4c9;
+  --rule-subtle: #33312c;
+
+  --accent: #e98a73;
+  --accent-hover: #f3a18a;
+  --accent-tint: rgba(233, 138, 115, 0.12);
 }

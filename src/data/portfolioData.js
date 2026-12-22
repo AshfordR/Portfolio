@@ -64,9 +64,9 @@ export const ABOUT = {
       sub: 'Scale of 10.0',
     },
     {
-      figure: '02',
+      figure: '06',
       caption: 'TCS professional awards',
-      sub: 'Star of the Quarter & Innovation Spark',
+      sub: 'Across 2025 — 2026',
     },
   ],
 };
@@ -273,19 +273,51 @@ export const AWARDS = {
   items: [
     {
       index: '01',
-      title: 'Star of the Quarter Award',
+      title: 'Technical Excellence Award',
       organization: 'Tata Consultancy Services',
-      date: 'May 2026',
+      date: 'Nov 2026',
       description:
-        'Recognized for outstanding performance and contributions to enterprise Generative AI solutions for the Cisco account.',
+        'Recognized for outstanding technical contributions, dedication, and commitment to delivering excellence.',
     },
     {
       index: '02',
+      title: 'Innovation Superstar Award',
+      organization: 'Tata Consultancy Services',
+      date: 'Sep 2026',
+      description:
+        'Recognized for outstanding contributions to Tata Consultancy Services. This award celebrates innovation, meaningful problem-solving, and impactful technology solutions.',
+    },
+    {
+      index: '03',
+      title: 'Star of the Quarter Award',
+      organization: 'Tata Consultancy Services',
+      date: 'Apr 2026',
+      description:
+        'Recognized for contributions to enterprise AI initiatives involving LLM integrations, prompt engineering, AI backend services, and scalable GenAI solutions.',
+    },
+    {
+      index: '04',
       title: 'Innovation Spark Award',
       organization: 'Tata Consultancy Services',
-      date: null,
+      date: 'Mar 2026',
       description:
-        'Awarded for delivering innovative AI-driven solutions and driving impactful technical improvements within the project.',
+        'Recognized for innovative contributions to enterprise AI and agentic AI solutions involving LangGraph orchestration and RAG architectures.',
+    },
+    {
+      index: '05',
+      title: 'Applause Award',
+      organization: 'Tata Consultancy Services',
+      date: 'Nov 2025',
+      description:
+        'Recognized for outstanding contribution and commitment towards organizational initiatives at Tata Consultancy Services.',
+    },
+    {
+      index: '06',
+      title: 'On The Spot Award',
+      organization: 'Tata Consultancy Services (TCS)',
+      date: 'Jul 2025',
+      description:
+        'Recognized for outstanding contributions, dedication, commitment, and positive impact on the organization.',
     },
   ],
 };

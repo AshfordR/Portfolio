@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { NAV_ITEMS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
 import Navbar from './components/Navbar';
@@ -15,6 +15,11 @@ import Footer from './components/Footer';
 export default function App() {
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const activeSection = useActiveSection(sectionIds);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  }, [isDark]);
 
   return (
     <>
@@ -22,7 +27,11 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((current) => !current)}
+      />
 
       <main id="main-content">
         <Hero />

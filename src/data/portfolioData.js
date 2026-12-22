@@ -1,10 +1,16 @@
+import { getCompletedYears } from '../utils/experience';
+
+const roleStartDate = new Date(2024, 11, 1);
+const experienceYears = getCompletedYears(roleStartDate);
+const experienceYearsText = `${experienceYears} ${experienceYears === 1 ? 'year' : 'years'}`;
+
 export const PROFILE = {
   name: 'Ashford Rebelo',
   shortMark: 'AR',
   role: 'Generative AI Engineer',
   officialDesignation: 'System Engineer',
   company: 'Tata Consultancy Services',
-  experienceDuration: '~2 years',
+  experienceDuration: `~${experienceYearsText}`,
   startPeriod: 'Dec 2024 — Present',
   email: 'ashfordrebelo369@gmail.com',
   phone: '+91 7038074943',
@@ -48,13 +54,13 @@ export const ABOUT = {
   label: 'About',
   heading: 'Building reliable AI behind the interface.',
   paragraphs: [
-    'I am a Generative AI Engineer with approximately 2 years of hands-on experience designing and shipping enterprise-scale AI applications built around Large Language Models (LLMs), Agentic AI, and Retrieval-Augmented Generation (RAG).',
+    `I am a Generative AI Engineer with approximately ${experienceYearsText} of hands-on experience designing and shipping enterprise-scale AI applications built around Large Language Models (LLMs), Agentic AI, and Retrieval-Augmented Generation (RAG).`,
     'My day-to-day engineering sits where probabilistic models meet production backend discipline — Python, LangGraph, FastAPI, Apache Solr, PostgreSQL, and vector databases — turning ambiguous natural-language requests into structured, observable, and dependable systems.',
   ],
   note: 'Currently focused on multi-agent orchestration, enterprise retrieval pipelines, and multi-provider LLM architecture within production environments.',
   facts: [
     {
-      figure: '~2 yrs',
+      figure: `~${experienceYears} yrs`,
       caption: 'Production GenAI engineering',
       sub: 'Dec 2024 — Present',
     },
@@ -79,7 +85,7 @@ export const EXPERIENCE = {
     {
       id: 'tcs',
       period: 'Dec 2024 — Present',
-      duration: 'Approx. 2 years',
+      duration: `Approx. ${experienceYearsText}`,
       projectRole: 'Generative AI Engineer',
       officialDesignation: 'System Engineer',
       company: 'Tata Consultancy Services',

@@ -11,6 +11,7 @@ import Education from './components/Education';
 import Awards from './components/Awards';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AssistantChat from './components/AssistantChat';
 
 const THEME_STORAGE_KEY = 'ashford-portfolio-theme';
 
@@ -50,6 +51,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <AssistantChat />
     </>
   );
 }

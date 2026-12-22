@@ -15,29 +15,25 @@ export default function Hero() {
           </span>
         </div>
 
-        <div className={styles.headlineBlock}>
-          <h1 id="hero-heading" className={styles.headline}>
-            Engineering AI systems built for{' '}
-            <em className={styles.italicAccent}>production,</em> not just demos.
-          </h1>
-        </div>
-
-        <div className={styles.lowerGrid}>
+        <div className={styles.heroGrid}>
           <div className={styles.introCol}>
+            <h1 id="hero-heading" className={styles.headline}>
+              Building <em className={styles.italicAccent}>production-ready</em> AI systems.
+            </h1>
+
             <p className={styles.lead}>
-              I’m <strong>{PROFILE.name}</strong> — a Generative AI Engineer with{' '}
-              {PROFILE.experienceDuration} of experience shipping enterprise LLM,
-              multi-agent LangGraph, RAG, and Apache Solr search applications on
-              reliable Python and FastAPI backends.
+              I’m <strong>{PROFILE.name}</strong>, a {PROFILE.role} building production-ready AI
+              applications with Python, LangGraph, LLMs, RAG, and FastAPI. I focus on enterprise
+              AI systems, multi-agent orchestration, and intelligent information retrieval.
             </p>
 
             <div className={styles.actions}>
               <a href="#projects" className={styles.primaryBtn}>
-                <span>Explore selected work</span>
+                <span>Explore projects</span>
                 <span aria-hidden="true">↓</span>
               </a>
-              <a href={`mailto:${PROFILE.email}`} className={`editorial-link ${styles.secondaryLink}`}>
-                <span>Email directly</span>
+              <a href="#contact" className={`editorial-link ${styles.secondaryLink}`}>
+                <span>Contact</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -65,19 +61,17 @@ export default function Hero() {
               <span className={styles.sep} aria-hidden="true">
                 /
               </span>
-              <a href={`mailto:${PROFILE.email}`} className="editorial-link">
+              <a href={`mailto:${PROFILE.email}`} className={`editorial-link ${styles.emailLink}`}>
                 {PROFILE.email}
               </a>
             </div>
           </div>
 
-          <aside className={styles.ledgerCol} aria-label="Engineering summary">
+          <aside className={styles.profileCol} aria-label="Profile index and engineering summary">
+            <img className={styles.profilePhoto} src={PROFILE.photo} alt={PROFILE.name} />
             <div className={styles.ledgerHeader}>
-              <img className={styles.profilePhoto} src={PROFILE.photo} alt={PROFILE.name} />
-              <div className={styles.ledgerMeta}>
-                <span className="mono-label">Profile Index</span>
-                <span className="mono-label">{PROFILE.experienceDuration}</span>
-              </div>
+              <span className="mono-label">Profile Index</span>
+              <span className="mono-label">{PROFILE.experienceDuration}</span>
             </div>
             <dl className={styles.ledger}>
               {PROFILE.specLedger.map((row) => (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { NAV_ITEMS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
 import Navbar from './components/Navbar';
@@ -12,13 +12,18 @@ import Awards from './components/Awards';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+const THEME_STORAGE_KEY = 'ashford-portfolio-theme';
+
 export default function App() {
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const activeSection = useActiveSection(sectionIds);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(
+    () => window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark',
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
   return (

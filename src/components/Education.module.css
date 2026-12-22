@@ -1,0 +1,76 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.periodCol {
+  padding-top: 0.45rem;
+}
+
+.degreeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.degree {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.institution {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.scoreCol {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--rule);
+}
+
+.score {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.scale {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .scoreCol {
+    padding-left: 0;
+    padding-top: 1rem;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}

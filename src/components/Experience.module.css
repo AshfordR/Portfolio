@@ -1,0 +1,170 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  padding-block: clamp(2rem, 3.8vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry:first-child {
+  padding-top: 0.25rem;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.3rem;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.duration {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.clientBadge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.clientKey {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.bodyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.roleHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.company {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.roleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+}
+
+.projectRole {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.roleDivider {
+  color: var(--ink-muted);
+}
+
+.designation {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.summary {
+  font-size: var(--text-base);
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.highlightItem {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--rule-subtle);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+  align-items: baseline;
+}
+
+.highlightItem:last-child {
+  border-bottom-color: var(--rule);
+}
+
+.highlightNum {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stackLine {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  padding-top: 0.25rem;
+}
+
+.stackLabel {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .clientBadge {
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    width: fit-content;
+  }
+}

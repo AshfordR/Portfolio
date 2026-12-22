@@ -1,0 +1,215 @@
+.hero {
+  background-color: var(--bg-paper);
+  border-bottom: 1px solid var(--rule);
+  padding-top: clamp(2rem, 4.5vw, 3.75rem);
+  padding-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.6rem;
+  background-color: var(--accent);
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+.headlineBlock {
+  padding-block: clamp(2.5rem, 5.2vw, 4.4rem) clamp(2.25rem, 4vw, 3.5rem);
+  max-width: 17.5em;
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.italicAccent {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.lowerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.88fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+
+.introCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.lead {
+  font-size: clamp(1.02rem, 1.25vw, 1.16rem);
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  max-width: 54ch;
+}
+
+.lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding-top: 0.25rem;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.45rem;
+  background-color: var(--ink);
+  color: var(--bg-paper);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-xs);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.primaryBtn:hover,
+.primaryBtn:focus-visible {
+  background-color: var(--accent);
+}
+
+.primaryBtn:active {
+  transform: translateY(1px);
+}
+
+.secondaryLink {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  padding-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.sep {
+  color: var(--rule);
+  user-select: none;
+}
+
+/* Swiss Engineering Summary Ledger */
+.ledgerCol {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.9rem;
+}
+
+.ledgerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.82rem;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.ledgerKey {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.ledgerVal {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .headlineBlock {
+    max-width: 100%;
+  }
+
+  .lowerGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .metaBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryBtn {
+    justify-content: space-between;
+  }
+
+  .secondaryLink {
+    align-self: flex-start;
+    padding-block: 0.25rem;
+  }
+
+  .ledgerRow {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}

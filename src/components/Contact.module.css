@@ -1,0 +1,127 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.ctaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  max-width: 18ch;
+  font-optical-sizing: auto;
+}
+
+.subcopy {
+  font-size: var(--text-base);
+  line-height: 1.66;
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.emailBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.emailLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+  color: var(--ink);
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--accent);
+  transition: color var(--duration-fast) var(--ease-out);
+  word-break: break-word;
+}
+
+.emailLink:hover,
+.emailLink:focus-visible {
+  color: var(--accent);
+}
+
+.emailArrow {
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.copyBtn {
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.copyBtn:hover,
+.copyBtn:focus-visible {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.directoryCol {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.dirRow {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.dirKey {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+.dirVal {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  width: fit-content;
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .dirRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

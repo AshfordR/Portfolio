@@ -1,0 +1,49 @@
+:root {
+  /* Palette — Warm Archival Ivory, Ink & International Vermilion */
+  --bg-paper: #f5f2eb;
+  --bg-stone: #ece8df;
+  --bg-card: #faf8f3;
+
+  --ink: #141412;
+  --ink-secondary: #43413c;
+  --ink-muted: #5d5b54;
+
+  --rule: #d4cfc4;
+  --rule-strong: #141412;
+  --rule-subtle: #e1dcd1;
+
+  --accent: #b5381f;
+  --accent-hover: #962c17;
+  --accent-tint: rgba(181, 56, 31, 0.08);
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.65rem, 2.8vw, 2.25rem);
+  --text-3xl: clamp(2.15rem, 3.8vw, 3.25rem);
+  --text-hero: clamp(2.65rem, 5.4vw, 4.95rem);
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.75rem);
+  --section-pad-y: clamp(4.75rem, 8.5vw, 7.75rem);
+  --nav-height: 72px;
+
+  /* Radii — crisp architectural geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-reveal: 560ms;
+}

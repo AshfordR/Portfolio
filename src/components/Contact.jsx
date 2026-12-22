@@ -51,6 +51,27 @@ export default function Contact() {
 
           <div className={styles.directoryCol}>
             <div className={styles.dirRow}>
+              <span className={styles.dirKey}>CV</span>
+              <div className={styles.cvLinks}>
+                <a
+                  href={PROFILE.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`editorial-link ${styles.dirVal}`}
+                >
+                  View <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={PROFILE.resume}
+                  download="Ashford_Rebelo_CV.pdf"
+                  className={`editorial-link ${styles.dirVal}`}
+                >
+                  Download <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.dirRow}>
               <span className={styles.dirKey}>Phone</span>
               <a href={PROFILE.phoneHref} className={`editorial-link ${styles.dirVal}`}>
                 {PROFILE.phone}

@@ -19,6 +19,7 @@ export const PROFILE = {
   githubHandle: 'github.com/AshfordR',
   linkedin: 'https://www.linkedin.com/in/ashford-rebelo-7393931bb',
   photo: `${import.meta.env.BASE_URL}ashford_photo.png`,
+  resume: `${import.meta.env.BASE_URL}resume/Ashford_rebelo_resume.pdf`,
   specLedger: [
     {
       label: 'Current Role',

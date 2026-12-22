@@ -36,6 +36,23 @@ export default function Hero() {
                 <span>Contact</span>
                 <span aria-hidden="true">→</span>
               </a>
+              <a
+                href={PROFILE.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`editorial-link ${styles.secondaryLink}`}
+              >
+                <span>View CV</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={PROFILE.resume}
+                download="Ashford_Rebelo_CV.pdf"
+                className={`editorial-link ${styles.secondaryLink}`}
+              >
+                <span>Download CV</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </div>
 
             <div className={styles.channels} aria-label="External profiles">

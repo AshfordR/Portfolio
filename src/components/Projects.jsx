@@ -72,7 +72,7 @@ function CaseStudySplitLeft({ project }) {
     <article className={`${styles.caseStudy} ${styles.splitLeftCase}`}>
       <div className={styles.specRail}>
         <div className={styles.railTop}>
-          <span className={styles.caseCodeLarge}>{project.code}</span>
+          <span className={styles.caseCode}>{project.code}</span>
           <span className="mono-label">{project.categoryLabel}</span>
         </div>
 
